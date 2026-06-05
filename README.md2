@@ -1,0 +1,87 @@
+import os
+
+FILE_NAME = "notes.txt"
+
+
+def add_note():
+    note = input("Enter your note: ")
+
+    with open(FILE_NAME, "a") as file:
+        file.write(note + "\n")
+
+    print("Note added successfully!")
+
+
+def view_notes():
+    if not os.path.exists(FILE_NAME):
+        print("No notes found.")
+        return
+
+    with open(FILE_NAME, "r") as file:
+        notes = file.readlines()
+
+    if not notes:
+        print("No notes available.")
+        return
+
+    print("\n--- Your Notes ---")
+    for i, note in enumerate(notes, start=1):
+        print(f"{i}. {note.strip()}")
+
+
+def delete_note():
+    if not os.path.exists(FILE_NAME):
+        print("No notes found.")
+        return
+
+    with open(FILE_NAME, "r") as file:
+        notes = file.readlines()
+
+    if not notes:
+        print("No notes available.")
+        return
+
+    view_notes()
+
+    try:
+        index = int(input("\nEnter note number to delete: ")) - 1
+
+        if 0 <= index < len(notes):
+            del notes[index]
+
+            with open(FILE_NAME, "w") as file:
+                file.writelines(notes)
+
+            print("Note deleted successfully!")
+        else:
+            print("Invalid note number.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+def menu():
+    while True:
+        print("\n===== QUICK NOTE APPLICATION =====")
+        print("1. Add Note")
+        print("2. View Notes")
+        print("3. Delete Note")
+        print("4. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            add_note()
+        elif choice == "2":
+            view_notes()
+        elif choice == "3":
+            delete_note()
+        elif choice == "4":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+
+if __name__ == "__main__":
+    menu()
