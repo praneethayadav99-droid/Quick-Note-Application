@@ -1,0 +1,25 @@
+# Quick Note Application
+
+## Overview
+Quick Note Application is a lightweight Python-based note-taking system that allows users to create, view, and delete notes through a simple command-line interface.
+
+## Features
+- Add new notes
+- View all saved notes
+- Delete unwanted notes
+- Persistent file storage
+- User-friendly menu-driven interface
+
+## Technologies Used
+- Python 3
+- File Handling
+- Functions and Loops
+
+## Project Structure
+quick-note-app/
+│
+├── notes.py
+├── notes.txt
+├── README.md
+└── requirements.txt
+
